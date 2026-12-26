@@ -1,5 +1,5 @@
 name: 'WCAG 2.2 AA, EU EAA & US GPC Compliance Linter'
-description: 'Zero-upload static audit for WCAG 2.2 AA, EU EAA accessibility overlay risks, and US State Sec-GPC privacy signal gaps.'
+description: 'Zero-upload CI audit for WCAG 2.2 AA, EU EAA overlay risks, and US Sec-GPC opt-out compliance.'
 author: 'Flying Hippo Tech'
 branding:
   icon: 'shield'
