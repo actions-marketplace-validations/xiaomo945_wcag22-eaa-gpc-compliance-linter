@@ -231,7 +231,7 @@ function activate(context) {
       if (result.summary.total === 0) {
         statusBar.text = '$(pass) WCAG/GPC: 0 issues';
       } else {
-        statusBar.text = `$(warning) WCAG/GPC: ${result.summary.critical}C/${result.summary.high}H/${result.summary.warn}W`;
+        statusBar.text = `$(warning) WCAG/GPC: ${result.summary.critical}C/${result.summary.high}H/${result.summary.warn}W (Fix)`;
       }
     }
     return result;
@@ -265,9 +265,65 @@ function activate(context) {
         return;
       }
       await maybePromptReview();
-      vscode.window.showInformationMessage(
-        `WCAG 2.2 / EAA / GPC Audit: ${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn.`
-      );
+      if (res.summary.total > 0) {
+        const pick = await vscode.window.showQuickPick(
+          [
+            {
+              label: '$(eye) Preview WCAG 2.2 / EAA / Sec-GPC Remediation (.md)',
+              description: `${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn in active file`,
+              action: 'preview',
+            },
+            {
+              label: '$(globe) Verify Live URL Sec-GPC & /.well-known/gpc.json (3 Free/Day)',
+              description: 'Check live HTTP opt-out headers on tryouraitools.com',
+              action: 'live',
+            },
+            {
+              label: '$(pass) 30-Day Compliance API Pass - $9 (Creem PDF/VAT Receipt)',
+              description: '1,000 live Sec-GPC & E-Invoice checks (no auto-renew)',
+              url: STARTER_PASS_URL,
+            },
+            {
+              label: '$(shield) 2027 ADA/WCAG & GPC Remediation Vault ($39, 40% off EARLY2027)',
+              description: 'Drop-in source-code fixes + 2027 Starter Pack ($9)',
+              url: DP14_VAULT_URL,
+            },
+            {
+              label: '$(note) Copy 60s Manager Expense Note (PDF/VAT Receipt)',
+              description: 'Company card reimbursement wording',
+              action: 'expense',
+            },
+          ],
+          { placeHolder: `WCAG 2.2 / EAA / GPC: ${res.summary.total} issue(s) found - Choose fix or toolkit` },
+        );
+        if (pick?.action === 'preview') {
+          const lines = (res.findings || []).slice(0, 20).map(
+            (f) => `- **[${f.severity || 'WARN'}]** \`${f.rule || 'WCAG/GPC'}\` (Line ${(f.line || 0) + 1}): ${f.message || f.detail || 'Remediation required'}`,
+          );
+          const content = [
+            '# WCAG 2.2 AA, EU EAA & Sec-GPC Remediation Preview',
+            '',
+            `**File**: \`${vscode.workspace.asRelativePath(editor.document.uri)}\``,
+            `**Summary**: ${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn`,
+            '',
+            '## Top Findings & Fixes',
+            ...lines,
+            '',
+            `- Free Web Checker: ${WEB_TOOL_URL}`,
+            `- 2027 ADA/WCAG & GPC Vault (40% off EARLY2027): ${DP14_VAULT_URL}`,
+          ].join('\n');
+          const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content });
+          await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+        } else if (pick?.action === 'live') {
+          await vscode.commands.executeCommand('wcagEaaGpc.checkLiveSecGpc');
+        } else if (pick?.action === 'expense') {
+          await vscode.commands.executeCommand('wcagEaaGpc.copyExpenseNote');
+        } else if (pick?.url) {
+          vscode.env.openExternal(vscode.Uri.parse(pick.url));
+        }
+      } else {
+        vscode.window.showInformationMessage('WCAG 2.2 / EAA / GPC Audit: 0 issues detected in active file.');
+      }
     }),
 
     vscode.commands.registerCommand('wcagEaaGpc.scanWorkspace', async () => {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-12-26
+
+- Upgraded StatusBar click into an interactive QuickPick with local Markdown remediation preview (`SC 1.1.1`/`2.4.7`/`Sec-GPC`) alongside Creem `$9` Starter Pass and DP-14 Vault options.
+- Tightened marketplace metadata (`<=180` char description, 10 focused keywords) and added README preview screenshot banner.
+
 ## 1.0.1 - 2026-12-26
 
 - Added lazy `workspaceContains` (`package.json`, `*.html`, `*.liquid`, `next.config.*`) and command triggers for automatic status bar audit on workspace open.
