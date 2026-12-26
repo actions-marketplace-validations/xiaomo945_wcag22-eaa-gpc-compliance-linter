@@ -1,0 +1,40 @@
+name: 'WCAG 2.2 AA, EU EAA & US GPC Compliance Linter'
+description: 'Zero-upload static audit for WCAG 2.2 AA, EU EAA accessibility overlay risks, and US State Sec-GPC privacy signal gaps.'
+author: 'Flying Hippo Tech'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory or file path to audit'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail threshold: critical, high, warn, or none'
+    required: false
+    default: 'critical'
+  min-target-px:
+    description: 'Minimum WCAG 2.2 AA SC 2.5.8 target size in pixels'
+    required: false
+    default: '24'
+  json:
+    description: 'Output machine-readable JSON (true or false)'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run WCAG 2.2 / EAA / GPC Linter
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MIN_TARGET_PX: ${{ inputs.min-target-px }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        ARGS=(--path "$INPUT_PATH" --fail-on "$INPUT_FAIL_ON" --min-target-px "$INPUT_MIN_TARGET_PX")
+        if [ "$INPUT_JSON" = "true" ]; then
+          ARGS+=(--json)
+        fi
+        node "$ACTION_PATH/src/cli.js" "${ARGS[@]}"

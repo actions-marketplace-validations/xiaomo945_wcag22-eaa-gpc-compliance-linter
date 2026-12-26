@@ -1,0 +1,128 @@
+{
+  "name": "wcag22-eaa-gpc-compliance-linter",
+  "displayName": "WCAG 2.2, EAA & GPC Privacy Linter",
+  "description": "Zero-upload static linter & GitHub Action for WCAG 2.2 AA, EU EAA accessibility overlay risks, and US State Global Privacy Control (Sec-GPC) opt-out compliance in HTML/JSX/TSX/Vue/Astro/CSS.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/wcag22-eaa-gpc-compliance-linter.git"
+  },
+  "homepage": "https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=openvsx&utm_medium=ext&utm_campaign=wcag_eaa_gpc",
+  "bugs": {
+    "url": "https://github.com/xiaomo945/wcag22-eaa-gpc-compliance-linter/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "wcag",
+    "wcag-2-2",
+    "eaa",
+    "accessibility",
+    "a11y",
+    "global-privacy-control",
+    "sec-gpc",
+    "gpc",
+    "ccpa",
+    "cpra",
+    "privacy-compliance",
+    "gdpr",
+    "linter",
+    "sarif",
+    "shopify-a11y"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:vue",
+    "onLanguage:astro",
+    "onLanguage:liquid",
+    "onView:wcagEaaGpcSummary"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "wcagEaaGpc.scanActiveFile",
+        "title": "WCAG 2.2 / EAA / GPC: Audit Active File"
+      },
+      {
+        "command": "wcagEaaGpc.scanWorkspace",
+        "title": "WCAG 2.2 / EAA / GPC: Audit Workspace"
+      },
+      {
+        "command": "wcagEaaGpc.checkLiveSecGpc",
+        "title": "WCAG 2.2 / EAA / GPC: Verify Live URL Sec-GPC & gpc.json (3 Free/Day)"
+      },
+      {
+        "command": "wcagEaaGpc.activateStarterPass",
+        "title": "WCAG 2.2 / EAA / GPC: Activate $9 API Pass (ch_... Checkout ID)"
+      },
+      {
+        "command": "wcagEaaGpc.openWebAuditor",
+        "title": "WCAG 2.2 / EAA / GPC: Open Free Web Risk Checker"
+      },
+      {
+        "command": "wcagEaaGpc.openRemediationVault",
+        "title": "WCAG 2.2 / EAA / GPC: Open ADA/WCAG/GPC Remediation Vault (DP-14)"
+      },
+      {
+        "command": "wcagEaaGpc.copyExpenseNote",
+        "title": "WCAG 2.2 / EAA / GPC: Copy 60s Manager Expense Note (PDF/VAT Receipt)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "wcag-eaa-gpc-sidebar",
+          "title": "WCAG & GPC Linter",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "wcag-eaa-gpc-sidebar": [
+        {
+          "id": "wcagEaaGpcSummary",
+          "name": "Compliance Findings & Toolkit"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "WCAG 2.2 AA, EU EAA & US GPC Compliance Linter",
+      "properties": {
+        "wcagEaaGpc.enableCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline remediation CodeLens actions above flagged WCAG 2.2 / EAA / GPC lines."
+        },
+        "wcagEaaGpc.apiBaseUrl": {
+          "type": "string",
+          "default": "https://einvoice-api.tryouraitools.com",
+          "description": "Endpoint used only when you explicitly run Verify Live URL Sec-GPC."
+        },
+        "wcagEaaGpc.minTargetSizePx": {
+          "type": "number",
+          "default": 24,
+          "description": "WCAG 2.2 AA SC 2.5.8 minimum target size in CSS pixels."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/linter.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  }
+}

@@ -1,0 +1,44 @@
+# WCAG 2.2, EAA & GPC Privacy Linter (Open VSX, VS Code & GitHub Action)
+
+Audit **WCAG 2.2 AA**, **EU European Accessibility Act (EAA)** overlay risks, and **US State Global Privacy Control (`Sec-GPC`)** opt-out gaps directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning**. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
+
+> **Free Local IDE Scanner + Live Sec-GPC Verifier & Remediation Packs:**
+> - **Free Web WCAG Overlay Risk & GPC Checker**: [tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/](https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=openvsx&utm_medium=ext&utm_campaign=wcag_eaa_gpc)
+> - **30-Day Compliance API Starter Pass ($9 via Creem, 1,000 live calls, no auto-renew)**: [Get $9 Starter Pass](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL)
+> - **2027 ADA/WCAG 2.2 AA & US GPC Remediation Vault ($39, 40% off with `EARLY2027`)**: [Get DP-14 Vault via Creem](https://www.creem.io/product/prod_6hElfFz23ep6kLqpktwaxE?discount_code=EARLY2027)
+> - **2027 Compliance Starter Pack ($9 via Creem)**: [Get $9 Starter Pack](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX)
+> - **Company Card Reimbursement**: Run `WCAG 2.2 / EAA / GPC: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
+
+## Why This Linter?
+
+Most accessibility plugins check basic HTML tags only. This extension combines **source-code WCAG 2.2 AA + EU EAA overlay-trap detection** with **US State Privacy Global Privacy Control (`Sec-GPC` / `navigator.globalPrivacyControl`)** auditing in one zero-telemetry workflow:
+
+| Rule Code | Severity | Standard | What It Catches |
+| :--- | :---: | :--- | :--- |
+| `WCAG_247_OUTLINE_NONE` | CRITICAL | WCAG 2.2 AA SC 2.4.7 / 2.4.11 | `outline: none` / `outline: 0` without a visible `:focus-visible` or `box-shadow` focus ring |
+| `EAA_ACCESSIBILITY_OVERLAY_RISK` | CRITICAL | EU EAA & US ADA / FTC | Third-party overlay widgets (`accessiBe`, `UserWay`, `AudioEye`, `EqualWeb`) that fail source-code audits |
+| `WCAG_111_IMG_MISSING_ALT` | HIGH | WCAG 2.2 AA SC 1.1.1 / EU EAA | `<img>` tags missing `alt=` (with 1-click Quick Fix) |
+| `WCAG_131_INPUT_NO_LABEL` | HIGH | WCAG 2.2 AA SC 1.3.1 & 3.3.2 | Form `<input>` fields missing `<label for>`, `aria-label`, or `aria-labelledby` (with 1-click Quick Fix) |
+| `WCAG_412_CLICKABLE_NON_INTERACTIVE` | HIGH | WCAG 2.2 AA SC 2.1.1 & 4.1.2 | Clickable `<div>` / `<span>` elements missing semantic `role` and keyboard `tabIndex` |
+| `US_GPC_MISSING_SIGNAL_CHECK` | HIGH | CCPA/CPRA, CO, CT, NJ, DE | Ad/analytics trackers (`gtag`, `fbq`, GTM) initialized without checking `navigator.globalPrivacyControl` / `Sec-GPC` |
+| `WCAG_258_SMALL_TAP_TARGET` | WARN | WCAG 2.2 AA SC 2.5.8 | Interactive buttons/links sized below `24px` target minimum |
+
+## Optional Live URL Sec-GPC Verification (Explicit Opt-In)
+
+100% of editor linting runs offline on your machine. When you explicitly run **`WCAG 2.2 / EAA / GPC: Verify Live URL Sec-GPC & gpc.json (3 Free/Day)`**, only the public URL you type is sent to `https://einvoice-api.tryouraitools.com/v1/validate/sec-gpc` to inspect live `Sec-GPC: 1` honoring and `/.well-known/gpc.json`.
+
+- **Free Tier**: 3 live URL checks/day (no signup required)
+- **$9 30-Day Starter Pass**: 1,000 live checks across Sec-GPC & EU E-Invoice APIs (no auto-renew). Paste your `ch_...` Creem checkout ID into **`WCAG 2.2 / EAA / GPC: Activate $9 API Pass`** for instant 1-step activation.
+
+## Companion GitHub Action (Free CI Gate)
+
+```yaml
+- uses: xiaomo945/wcag22-eaa-gpc-compliance-linter@v1
+  with:
+    path: '.'
+    fail-on: 'critical'
+    min-target-px: '24'
+```
+
+## Related Compliance Toolkits
+- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=wcag_eaa_gpc)
