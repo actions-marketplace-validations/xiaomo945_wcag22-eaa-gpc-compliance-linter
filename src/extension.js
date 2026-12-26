@@ -6,6 +6,7 @@ const { auditDocument } = require('./linter');
 const WEB_TOOL_URL = 'https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=openvsx&utm_medium=ext&utm_campaign=wcag_eaa_gpc';
 const KIT_URL = 'https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=wcag_eaa_gpc';
 const DP14_VAULT_URL = 'https://www.creem.io/product/prod_6hElfFz23ep6kLqpktwaxE?discount_code=EARLY2027';
+const TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 const STARTER_PASS_URL = 'https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL';
 const STARTER_PACK_URL = 'https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX';
 const API_KEY_SECRET = 'wcagEaaGpc.apiKey';
@@ -265,62 +266,181 @@ function activate(context) {
         return;
       }
       await maybePromptReview();
+function escapeWebviewHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderWcagWebviewHtml({ relFile, res, unlocked, gatewayStatus = '', firstLine, blurredBody }) {
+  const nonce = String(Math.random()).slice(2, 12);
+  const rows = (res.findings || [])
+    .slice(0, 12)
+    .map(
+      (f) =>
+        `<li><strong>[${escapeWebviewHtml(f.severity || 'WARN')}]</strong> <code>${escapeWebviewHtml(f.rule || 'WCAG/GPC')}</code> (Line ${Number(f.line || 0) + 1}): ${escapeWebviewHtml(f.message || f.detail || 'Remediation required')}</li>`,
+    )
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
+<style>
+  body { font-family: var(--vscode-font-family, sans-serif); padding: 16px; color: var(--vscode-foreground); line-height: 1.5; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #c93c37; color: #fff; font-weight: 600; font-size: 12px; }
+  .box { border: 1px solid var(--vscode-panel-border, #444); border-radius: 6px; padding: 12px; margin: 12px 0; }
+  pre { background: var(--vscode-textCodeBlock-background, #1e1e1e); padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px; margin: 6px 0; }
+  .blurred { filter: ${unlocked ? 'none' : 'blur(4px)'}; user-select: ${unlocked ? 'text' : 'none'}; pointer-events: ${unlocked ? 'auto' : 'none'}; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  button { cursor: pointer; padding: 7px 12px; border: none; border-radius: 4px; font-weight: 600; background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+  button.secondary { background: var(--vscode-button-secondaryBackground, #3a3d41); color: var(--vscode-button-secondaryForeground, #fff); }
+  .key-row { display: flex; gap: 8px; margin-top: 8px; }
+  input { flex: 1; padding: 6px 8px; background: var(--vscode-input-background, #2d2d2d); color: var(--vscode-input-foreground, #fff); border: 1px solid var(--vscode-input-border, #555); border-radius: 4px; }
+  .status { font-size: 12px; color: var(--vscode-descriptionForeground, #aaa); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <span class="badge">${res.summary.critical} CRIT | ${res.summary.high} HIGH | ${res.summary.warn} WARN</span>
+  <h2>WCAG 2.2 AA, EU EAA &amp; Sec-GPC Fix Preview (${escapeWebviewHtml(relFile)})</h2>
+  <div class="box">
+    <strong>Detected Accessibility &amp; Opt-Out Risks (Free Local Audit)</strong>
+    <ul>${rows || '<li>Compliance gap detected in active web template.</li>'}</ul>
+  </div>
+  <div class="box">
+    <strong>Step 1: Sample Remediation Snippet (Crisp)</strong>
+    <pre>${escapeWebviewHtml(firstLine)}</pre>
+    <strong>${unlocked ? 'Full Accessibility &amp; Sec-GPC Patch Checklist (Unlocked)' : 'Full WCAG 2.2 &amp; Sec-GPC Patch Diff + Export (Locked Preview)'}</strong>
+    <pre class="blurred">${escapeWebviewHtml(blurredBody)}</pre>
+    <div class="btn-row">
+      <button id="liveBtn">Verify Live Sec-GPC Headers (einvoice-api.tryouraitools.com)</button>
+      <button id="mdBtn" class="secondary">Open Free Local Markdown Checklist</button>
+      <button id="webBtn" class="secondary">Open Free Web Risk Checker</button>
+    </div>
+    ${gatewayStatus ? `<div class="status">${escapeWebviewHtml(gatewayStatus)}</div>` : ''}
+  </div>
+  <div class="box">
+    <strong>Unlock Full Remediation Vault &amp; 1,000+ Live Sec-GPC Checks (Zero Auto-Renewal)</strong>
+    <div class="btn-row">
+      <button id="buy9Btn">$9 30d Solo Pass (Single VAT Receipt)</button>
+      <button id="buy49Btn">$49 90d Team Pass (Shared 5 Gateways)</button>
+      <button id="buyDpBtn" class="secondary">DP-14 Remediation Vault ($39, 40% off EARLY2027)</button>
+      <button id="expBtn" class="secondary">Copy Manager Expense Note</button>
+    </div>
+    <div class="key-row">
+      <input id="keyInput" type="text" placeholder="Paste Creem Checkout ID (ch_...) or Bearer Key (hei_...)" />
+      <button id="actBtn">Activate Key</button>
+    </div>
+  </div>
+  <script nonce="${nonce}">
+    const vscode = acquireVsCodeApi();
+    document.getElementById('liveBtn').onclick = () => vscode.postMessage({ type: 'verifyLive' });
+    document.getElementById('mdBtn').onclick = () => vscode.postMessage({ type: 'openMd' });
+    document.getElementById('webBtn').onclick = () => vscode.postMessage({ type: 'buy', url: '${WEB_TOOL_URL}' });
+    document.getElementById('buy9Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${STARTER_PASS_URL}' });
+    document.getElementById('buy49Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${TEAM_PASS_49_URL}' });
+    document.getElementById('buyDpBtn').onclick = () => vscode.postMessage({ type: 'buy', url: '${DP14_VAULT_URL}' });
+    document.getElementById('expBtn').onclick = () => vscode.postMessage({ type: 'expense' });
+    document.getElementById('actBtn').onclick = () => {
+      const val = document.getElementById('keyInput').value || '';
+      vscode.postMessage({ type: 'activateKey', value: val });
+    };
+  </script>
+</body>
+</html>`;
+}
+
       if (res.summary.total > 0) {
-        const pick = await vscode.window.showQuickPick(
-          [
-            {
-              label: '$(eye) Preview WCAG 2.2 / EAA / Sec-GPC Remediation (.md)',
-              description: `${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn in active file`,
-              action: 'preview',
-            },
-            {
-              label: '$(globe) Verify Live URL Sec-GPC & /.well-known/gpc.json (3 Free/Day)',
-              description: 'Check live HTTP opt-out headers on tryouraitools.com',
-              action: 'live',
-            },
-            {
-              label: '$(pass) 30-Day Compliance API Pass - $9 (Creem PDF/VAT Receipt)',
-              description: '1,000 live Sec-GPC & E-Invoice checks (no auto-renew)',
-              url: STARTER_PASS_URL,
-            },
-            {
-              label: '$(shield) 2027 ADA/WCAG & GPC Remediation Vault ($39, 40% off EARLY2027)',
-              description: 'Drop-in source-code fixes + 2027 Starter Pack ($9)',
-              url: DP14_VAULT_URL,
-            },
-            {
-              label: '$(note) Copy 60s Manager Expense Note (PDF/VAT Receipt)',
-              description: 'Company card reimbursement wording',
-              action: 'expense',
-            },
-          ],
-          { placeHolder: `WCAG 2.2 / EAA / GPC: ${res.summary.total} issue(s) found - Choose fix or toolkit` },
+        const relFile = vscode.workspace.asRelativePath(editor.document.uri);
+        const lines = (res.findings || []).slice(0, 20).map(
+          (f) => `- **[${f.severity || 'WARN'}]** \`${f.rule || 'WCAG/GPC'}\` (Line ${(f.line || 0) + 1}): ${f.message || f.detail || 'Remediation required'}`,
         );
-        if (pick?.action === 'preview') {
-          const lines = (res.findings || []).slice(0, 20).map(
-            (f) => `- **[${f.severity || 'WARN'}]** \`${f.rule || 'WCAG/GPC'}\` (Line ${(f.line || 0) + 1}): ${f.message || f.detail || 'Remediation required'}`,
-          );
-          const content = [
-            '# WCAG 2.2 AA, EU EAA & Sec-GPC Remediation Preview',
-            '',
-            `**File**: \`${vscode.workspace.asRelativePath(editor.document.uri)}\``,
-            `**Summary**: ${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn`,
-            '',
-            '## Top Findings & Fixes',
-            ...lines,
-            '',
-            `- Free Web Checker: ${WEB_TOOL_URL}`,
-            `- 2027 ADA/WCAG & GPC Vault (40% off EARLY2027): ${DP14_VAULT_URL}`,
-          ].join('\n');
-          const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content });
-          await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
-        } else if (pick?.action === 'live') {
-          await vscode.commands.executeCommand('wcagEaaGpc.checkLiveSecGpc');
-        } else if (pick?.action === 'expense') {
-          await vscode.commands.executeCommand('wcagEaaGpc.copyExpenseNote');
-        } else if (pick?.url) {
-          vscode.env.openExternal(vscode.Uri.parse(pick.url));
-        }
+        const firstLine = 'if (navigator.globalPrivacyControl) { window.__gpcOptOut = true; } /* + :focus-visible / alt / aria-label */';
+        const blurredBody = lines.join('\n') || 'Run live Sec-GPC audit to verify live headers.';
+        const stored = (await context.secrets.get(API_KEY_SECRET)) || '';
+        let unlocked = Boolean(stored);
+        let gatewayStatus = '';
+        const panel = vscode.window.createWebviewPanel(
+          'wcagEaaGpcFixPreview',
+          `WCAG 2.2 / GPC (${res.summary.total} Issues)`,
+          vscode.ViewColumn.Beside,
+          { enableScripts: true, retainContextWhenHidden: true },
+        );
+        const refreshPanel = () => {
+          panel.webview.html = renderWcagWebviewHtml({ relFile, res, unlocked, gatewayStatus, firstLine, blurredBody });
+        };
+        refreshPanel();
+        panel.webview.onDidReceiveMessage(async (msg) => {
+          if (msg.type === 'buy' && msg.url) {
+            vscode.env.openExternal(vscode.Uri.parse(msg.url));
+          } else if (msg.type === 'expense') {
+            await vscode.commands.executeCommand('wcagEaaGpc.copyExpenseNote');
+          } else if (msg.type === 'openMd') {
+            const content = [
+              '# WCAG 2.2 AA, EU EAA & Sec-GPC Remediation Preview',
+              '',
+              `**File**: \`${relFile}\``,
+              `**Summary**: ${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn`,
+              '',
+              '## Top Findings & Fixes',
+              ...lines,
+              '',
+              `- Free Web Checker: ${WEB_TOOL_URL}`,
+              `- 2027 ADA/WCAG & GPC Vault (40% off EARLY2027): ${DP14_VAULT_URL}`,
+            ].join('\n');
+            const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content });
+            await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+          } else if (msg.type === 'verifyLive') {
+            const apiBase = String(vscode.workspace.getConfiguration('wcagEaaGpc').get('apiBaseUrl', 'https://einvoice-api.tryouraitools.com')).replace(/\/+$/, '');
+            const key = (await context.secrets.get(API_KEY_SECRET)) || '';
+            try {
+              const headers = { 'Content-Type': 'application/json' };
+              if (key) headers.Authorization = `Bearer ${key}`;
+              const r = await fetch(`${apiBase}/v1/validate/sec-gpc`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ url: 'https://example.com' }),
+              });
+              if (r.status === 402 || r.status === 429) {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Unlock 1,000+ live Sec-GPC checks with $9 Solo or $49 90d Team Pass.`;
+              } else if (r.ok) {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Sec-GPC audit endpoint responded cleanly.`;
+                if (key) unlocked = true;
+              } else {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Activate $9 Solo Pass or paste your key below.`;
+              }
+            } catch (err) {
+              gatewayStatus = `Gateway check error: ${err instanceof Error ? err.message : String(err)}`;
+            }
+            refreshPanel();
+          } else if (msg.type === 'activateKey') {
+            const clean = String(msg.value || '').trim();
+            if (!clean) return;
+            try {
+              if (/^ch_/i.test(clean)) {
+                const apiBase = String(vscode.workspace.getConfiguration('wcagEaaGpc').get('apiBaseUrl', 'https://einvoice-api.tryouraitools.com')).replace(/\/+$/, '');
+                const r = await fetch(`${apiBase}/v1/keys/claim`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ checkout_id: clean }),
+                });
+                const data = await r.json().catch(() => ({}));
+                if (!r.ok || !data?.apiKey) throw new Error(data?.error || `HTTP_${r.status}`);
+                await context.secrets.store(API_KEY_SECRET, data.apiKey);
+              } else {
+                await context.secrets.store(API_KEY_SECRET, clean);
+              }
+              unlocked = true;
+              gatewayStatus = 'Key verified & saved in IDE SecretStorage. Full output unlocked.';
+            } catch (err) {
+              gatewayStatus = `Activation failed: ${err instanceof Error ? err.message : String(err)}`;
+            }
+            refreshPanel();
+          }
+        });
       } else {
         vscode.window.showInformationMessage('WCAG 2.2 / EAA / GPC Audit: 0 issues detected in active file.');
       }

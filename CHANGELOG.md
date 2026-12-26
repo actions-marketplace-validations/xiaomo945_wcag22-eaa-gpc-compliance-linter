@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 2026-12-26
+
+- Upgraded StatusBar click into an interactive WCAG 2.2 / EAA / Sec-GPC Auto-Fix Webview Panel (`createWebviewPanel`) with CSS-blurred remediation diff preview, 1-click live `einvoice-api.tryouraitools.com/v1/validate/sec-gpc` check, `$9` 30d Solo / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` license activation.
+
 ## 1.0.2 - 2026-12-26
 
 - Upgraded StatusBar click into an interactive QuickPick with local Markdown remediation preview (`SC 1.1.1`/`2.4.7`/`Sec-GPC`) alongside Creem `$9` Starter Pass and DP-14 Vault options.
