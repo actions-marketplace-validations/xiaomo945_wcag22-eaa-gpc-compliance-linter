@@ -6,12 +6,13 @@
 
 Audit **WCAG 2.2 AA**, **EU European Accessibility Act (EAA)** overlay risks, and **US State Global Privacy Control (`Sec-GPC`)** opt-out gaps directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning**. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
 
-> **Free Local IDE Scanner + Live Sec-GPC Verifier & Remediation Packs:**
-> - **Free Web WCAG Overlay Risk & GPC Checker**: [tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/](https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=openvsx&utm_medium=ext&utm_campaign=wcag_eaa_gpc)
-> - **30-Day Compliance API Starter Pass ($9 via Creem, 1,000 live calls, no auto-renew)**: [Get $9 Starter Pass](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL)
-> - **2027 ADA/WCAG 2.2 AA & US GPC Remediation Vault ($39, 40% off with `EARLY2027`)**: [Get DP-14 Vault via Creem](https://www.creem.io/product/prod_6hElfFz23ep6kLqpktwaxE?discount_code=EARLY2027)
-> - **2027 Compliance Starter Pack ($9 via Creem)**: [Get $9 Starter Pack](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX)
-> - **Company Card Reimbursement**: Run `WCAG 2.2 / EAA / GPC: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
+| Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
+| :--- | :--- | :---: | :--- |
+| **Free Local + 3/day Live GPC** | Unlimited WCAG 2.2 AA, EAA overlay & `Sec-GPC` code scan + **Free Online Web Checker** | `$0` | [Free Web Checker](https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=openvsx&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
+| **30-Day Compliance API Pass** | **1,000 live `Sec-GPC` URL & `gpc.json` checks/30d** (no auto-renew) | **`$9` / 30d** | [Get $9 Starter Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=openvsx&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
+| **2027 ADA/WCAG & GPC Vault** | Full source-code remediation vault (`DP-14`, `40%` off with `EARLY2027`) + 2027 Starter Pack (`$9`) | **`$9 - $39`** | [Get DP-14 Vault ($39)](https://www.creem.io/product/prod_6hElfFz23ep6kLqpktwaxE?discount_code=EARLY2027) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
+
+> **60-Second Expense Approval**: Run `WCAG 2.2 / EAA / GPC: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
 
 ## Why This Linter?
 

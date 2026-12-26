@@ -2,7 +2,7 @@
   "name": "wcag22-eaa-gpc-compliance-linter",
   "displayName": "WCAG 2.2, EAA & GPC Privacy Linter",
   "description": "Zero-upload static linter & GitHub Action for WCAG 2.2 AA, EU EAA accessibility overlay risks, and US State Global Privacy Control (Sec-GPC) opt-out compliance in HTML/JSX/TSX/Vue/Astro/CSS.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "flyinghippo",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -40,6 +40,18 @@
   ],
   "main": "./src/extension.js",
   "activationEvents": [
+    "onCommand:wcagEaaGpc.scanActiveFile",
+    "onCommand:wcagEaaGpc.scanWorkspace",
+    "onCommand:wcagEaaGpc.checkLiveSecGpc",
+    "onCommand:wcagEaaGpc.activateStarterPass",
+    "onCommand:wcagEaaGpc.openWebAuditor",
+    "onCommand:wcagEaaGpc.openRemediationVault",
+    "onCommand:wcagEaaGpc.copyExpenseNote",
+    "onView:wcagEaaGpcSummary",
+    "workspaceContains:**/package.json",
+    "workspaceContains:**/*.html",
+    "workspaceContains:**/*.liquid",
+    "workspaceContains:**/next.config.*",
     "onLanguage:html",
     "onLanguage:javascript",
     "onLanguage:typescript",
@@ -49,8 +61,7 @@
     "onLanguage:scss",
     "onLanguage:vue",
     "onLanguage:astro",
-    "onLanguage:liquid",
-    "onView:wcagEaaGpcSummary"
+    "onLanguage:liquid"
   ],
   "contributes": {
     "commands": [

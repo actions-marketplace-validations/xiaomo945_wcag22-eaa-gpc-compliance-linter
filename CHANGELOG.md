@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-26
+
+- Added lazy `workspaceContains` (`package.json`, `*.html`, `*.liquid`, `next.config.*`) and command triggers for automatic status bar audit on workspace open.
+- Added above-the-fold Free vs `$9`/`$39` conversion table with Open VSX UTM attribution and direct `tryouraitools.com` Web Checker link.
+
 ## 1.0.0 - 2026-12-26
 
 - Initial release of WCAG 2.2 AA, EU EAA & US GPC Compliance Linter for VS Code, Cursor, Windsurf, and VSCodium.
