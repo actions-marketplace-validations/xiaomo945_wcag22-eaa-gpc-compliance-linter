@@ -2,6 +2,7 @@
 
 ![WCAG 2.2, EAA & GPC Privacy Linter Preview](https://raw.githubusercontent.com/xiaomo945/wcag22-eaa-gpc-compliance-linter/main/media/wcag22-eaa-gpc-readme-1200x627.png)
 
+- **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.wcag22-eaa-gpc-compliance-linter](https://marketplace.visualstudio.com/items?itemName=flyinghippo.wcag22-eaa-gpc-compliance-linter)
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/wcag22-eaa-gpc-compliance-linter](https://open-vsx.org/extension/flyinghippo/wcag22-eaa-gpc-compliance-linter)
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/wcag-2-2-aa-eu-eaa-us-gpc-compliance-linter](https://github.com/marketplace/actions/wcag-2-2-aa-eu-eaa-us-gpc-compliance-linter)
 - **Free Companion Web Tool**: [tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/](https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=github&utm_medium=readme&utm_campaign=wcag_eaa_gpc)
