@@ -70,7 +70,7 @@ class SummaryTreeProvider {
 
     const gpcLabel = this.lastLiveGpc
       ? `Live Sec-GPC Check: ${this.lastLiveGpc}`
-      : 'Verify Live URL Sec-GPC & gpc.json (3 Free/Day)';
+      : 'Verify Live URL Sec-GPC & gpc.json (2 Free/Day per IP)';
     const gpcItem = new vscode.TreeItem(gpcLabel, vscode.TreeItemCollapsibleState.None);
     gpcItem.command = { command: 'wcagEaaGpc.checkLiveSecGpc', title: 'Verify Live URL Sec-GPC' };
     items.push(gpcItem);
@@ -121,7 +121,7 @@ class ComplianceCodeLensProvider {
 
       if (f.code === 'US_GPC_MISSING_SIGNAL_CHECK') {
         lenses.push(new vscode.CodeLens(range, {
-          title: `$(shield) Verify Live Sec-GPC & gpc.json (3 Free/Day)`,
+          title: `$(shield) Verify Live Sec-GPC & gpc.json (2 Free/Day per IP)`,
           command: 'wcagEaaGpc.checkLiveSecGpc'
         }));
       } else {
@@ -482,7 +482,7 @@ function renderWcagWebviewHtml({ relFile, res, unlocked, gatewayStatus = '', fir
 
     vscode.commands.registerCommand('wcagEaaGpc.checkLiveSecGpc', async () => {
       const targetUrl = await vscode.window.showInputBox({
-        prompt: 'Enter a public HTTPS URL to audit live Sec-GPC: 1 headers & /.well-known/gpc.json (only the URL is sent; 3 free/day)',
+        prompt: 'Enter a public HTTPS URL to audit live Sec-GPC: 1 headers & /.well-known/gpc.json (only the URL is sent; 2 free calls/day per IP)',
         placeHolder: 'https://example.com',
         validateInput: (val) => (/^https?:\/\/[^/\s]+/i.test(String(val || '').trim()) ? null : 'Enter a valid http:// or https:// URL')
       });
@@ -503,7 +503,7 @@ function renderWcagWebviewHtml({ relFile, res, unlocked, gatewayStatus = '', fir
 
         if (res.status === 402 || res.status === 429) {
           const choice = await vscode.window.showWarningMessage(
-            'Free daily live Sec-GPC limit reached (3/day). Unlock 1,000 live checks for 30 days with the $9 Starter Pass (instant PDF/VAT receipt, no auto-renew).',
+            'Free daily live Sec-GPC limit reached (2 free calls/day per IP). Unlock 1,000 live checks for 30 days with the $9 Solo Pass (instant PDF/VAT receipt, zero auto-renew).',
             'Get $9 Starter Pass',
             'Activate ch_... ID',
             'Copy Expense Note'

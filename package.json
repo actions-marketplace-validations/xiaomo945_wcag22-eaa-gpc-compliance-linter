@@ -2,7 +2,7 @@
   "name": "wcag22-eaa-gpc-compliance-linter",
   "displayName": "WCAG 2.2, EAA & GPC Privacy Linter",
   "description": "Zero-upload linter for WCAG 2.2 AA, EU EAA overlay risks, and US Sec-GPC opt-out compliance across HTML, JSX, TSX, Vue, Astro, and CSS.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publisher": "flyinghippo",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -70,7 +70,7 @@
       },
       {
         "command": "wcagEaaGpc.checkLiveSecGpc",
-        "title": "WCAG 2.2 / EAA / GPC: Verify Live URL Sec-GPC & gpc.json (3 Free/Day)"
+        "title": "WCAG 2.2 / EAA / GPC: Verify Live URL Sec-GPC & gpc.json (2 Free/Day per IP)"
       },
       {
         "command": "wcagEaaGpc.activateStarterPass",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 - 2026-12-29
+
+- Aligned live `Sec-GPC` quota copy and README pricing table to unified Track B terms: `2 free calls/day per IP`, `$9` 30-Day Solo Pass (`prod_2yrRHr0OZdowtBmDmryynL`, 1,000 checks, zero auto-renew), and `$49` 90-Day Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`, up to 5 devs, 15,000 shared checks, zero auto-renew).
+
 ## 1.0.3 - 2026-12-26
 
 - Upgraded StatusBar click into an interactive WCAG 2.2 / EAA / Sec-GPC Auto-Fix Webview Panel (`createWebviewPanel`) with CSS-blurred remediation diff preview, 1-click live `einvoice-api.tryouraitools.com/v1/validate/sec-gpc` check, `$9` 30d Solo / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` license activation.
