@@ -11,10 +11,10 @@ Audit **WCAG 2.2 AA**, **EU European Accessibility Act (EAA)** overlay risks, an
 
 | Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
 | :--- | :--- | :---: | :--- |
-| **Free Local + 2/day per IP Live GPC** | Unlimited WCAG 2.2 AA, EAA overlay & `Sec-GPC` code scan + **Free Online Web Checker** | `$0` | [Free Web Checker](https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=openvsx&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
-| **30-Day Solo API Pass** | **1,000 live `Sec-GPC` URL & `gpc.json` checks/30d** (one-time, zero auto-renew) | **`$9` / 30d** | [Get $9 30d Solo Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=openvsx&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
-| **90-Day Team Pass (Up to 5 Devs)** | **15,000 shared live checks/90d** across all Track B compliance gateways (one-time, zero auto-renew, single VAT receipt) | **`$49` / 90d** | [Get $49 Team Pass (5 Devs)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce?utm_source=openvsx&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
-| **2027 ADA/WCAG & GPC Vault** | Full source-code remediation vault (`DP-14`, `40%` off with `EARLY2027`) + 2027 Starter Pack (`$9`) | **`$9 - $39`** | [Get DP-14 Vault ($39)](https://www.creem.io/product/prod_6hElfFz23ep6kLqpktwaxE?discount_code=EARLY2027) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
+| **Free Local + 2/day per IP Live GPC** | Unlimited WCAG 2.2 AA, EAA overlay & `Sec-GPC` code scan + **Free Online Web Checker** | `$0` | [Free Web Checker](https://tryouraitools.com/tools/wcag-overlay-risk-gpc-speed-checker/?utm_source=github&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
+| **30-Day Solo API Pass** | **1,000 live `Sec-GPC` URL & `gpc.json` checks/30d** (one-time, zero auto-renew) | **`$9` / 30d** | [Get $9 30d Solo Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=github&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
+| **90-Day Team Pass (Up to 5 Devs)** | **15,000 shared live checks/90d** across all Track B compliance gateways (one-time, zero auto-renew, single VAT receipt) | **`$49` / 90d** | [Get $49 Team Pass (5 Devs)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce?utm_source=github&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
+| **2027 ADA/WCAG & GPC Vault** | Full source-code remediation vault (`DP-14`, `40%` off with `EARLY2027`) + 2027 Starter Pack (`$9`) | **`$9 - $39`** | [Get DP-14 Vault ($39)](https://www.creem.io/product/prod_6hElfFz23ep6kLqpktwaxE?discount_code=EARLY2027) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github&utm_medium=readme&utm_campaign=wcag_eaa_gpc) |
 
 > **60-Second Expense Approval**: Run `WCAG 2.2 / EAA / GPC: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
 
@@ -51,4 +51,4 @@ Most accessibility plugins check basic HTML tags only. This extension combines *
 ```
 
 ## Related Compliance Toolkits
-- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=wcag_eaa_gpc)
+- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=wcag_eaa_gpc)
